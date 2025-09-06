@@ -10,13 +10,12 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const appID = 38789546;
-  const tokenA = "04AAAAAGisnX8ADGaJUEKuswIVZ7NVhQCtSxrgJ9DKx7M69zQd7hA2zl21RBMOtdQ3qEcUaYWBaZaAUrXqH4lGtdWTyspVwbM+YqeAsYK8HuQJf0Swlrmw+GacpaTaX6K1nJztdXzfHiJ+ErhLPx/JittZ8fi7UjsjthWW9kAi/zqPX7XfR1X/xzSG07cETXDeW+pZgvWOAD/HhYt/RU1d7gO0Wv2H0ieO3aQY555wIVzh6cUD894JsI27wq35Y5OrorwLjYsB";
-  const tokenB = "04AAAAAGisnbYADIC+GduJ79c5haih1QCuIy1oWW+XfLIFfPCocGmw4ZQlCUC8Vq5Oy3XIR1xieZXKqMDN9NmAf57GYNvsgbioSKj6tVRLc/49B29CJ+fEKmVnkAzPDZTuZQUl0mT4Iw2DBLV3cgZNHvaOjVHCIe5fVxeEVhTiow8dvT77D50CtzPOIt0LKCClhdeA6VokbIEFo3w5ArQu+Jm5bxoIXgCjxvtbezNxOsnP/aauP1Ix3aAqUgHsunagJErPwWtkAQ==";
+  const tokenA = "04AAAAAGi90YUADHumgkQchALzTvKHOwCubmpRsnHNUMytldAFRC1V9li1WFH1A9/pxaQq86GM3IMf451TnzN4HNWy4ZRjWiUhNYnce4TDYvl08Fn9sPcyuEN6qwPFGRDsSfM3GJIT3v2Wej0JHIQl/6fp2ZSyasJonROibXXoEHVYQlM2j9AgS/6syN3AbiA3zv1hteBavGdFRY5NW2pRpib9rey2V0E94wJ2XX8dJMn1UbVLKiBjai+HSdcTimok8PeZX9omAQ==";
+  const tokenB = "04AAAAAGi90aMADKAPV4usgR2qGf2NwACtAX0YGSXZbrVs0mbcrj4a7XqYtz9dlFcNrji9THjiPvRIah95QgkCq/FX2kqUF3FOOF9BMmfIr/g9s6eJgvzZQr1Y+zemvG7Sj1fINf3OAHt7QCSKkU+3LndyB55nBs/I4EeHfcxqvVvLLVncAYRAlHf677TYLy98BA+MaQRlJk0Lng2Fthk9+4xtr41FCW72AjYNSRLwEHS+5f6TM71kex7/LMZDrsOD/FlDxeAB";
 
   const messageEndRef = useRef(null);
   const zimRef = useRef(null);
 
-  // Init ZIM instance
   useEffect(() => {
     if (!zimRef.current) {
       const instance = ZIM.create(appID);
@@ -56,14 +55,12 @@ function App() {
     };
   }, [appID, selectedUser, tokenA, tokenB]);
 
-  // Auto-scroll to bottom
   useEffect(() => {
     if (messageEndRef.current) {
       messageEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
 
-  // Login
   const handleLogin = () => {
     const info = { userID: selectedUser, userName: selectedUser };
     setUserInfo(info);
@@ -83,7 +80,6 @@ function App() {
     }
   };
 
-  // Send message
   const handleSendMessage = () => {
     if (!isLoggedIn || !messageText.trim()) return;
 
@@ -113,7 +109,6 @@ function App() {
     setMessageText("");
   };
 
-  // Format time
   const formatTime = (timestamp) => {
     if (!timestamp) return "";
     const date = new Date(timestamp);
@@ -137,7 +132,6 @@ function App() {
       </h1>
 
       {!isLoggedIn ? (
-        // -------------------- LOGIN UI --------------------
         <div className="w-[90%] max-w-[600px] h-[400px] overflow-auto p-[20px] backdrop-blur shadow-2xl bg-[#00000040] rounded-xl flex flex-col items-center justify-center gap-[30px] border-2 border-gray-700">
           <h1 className="text-[24px] font-semibold text-white">Select User</h1>
           <select
@@ -156,7 +150,6 @@ function App() {
           </button>
         </div>
       ) : (
-        // -------------------- CHAT UI --------------------
         <div className="w-[90%] max-w-[800px] h-[600px] p-[20px] backdrop-blur shadow-2xl bg-[#00000040] rounded-xl flex flex-col border-2 border-gray-700 relative">
           <h2 className="text-white text-[20px] mb-2">
             {userInfo.userName}{" "}
@@ -165,7 +158,6 @@ function App() {
           </h2>
           <div className="w-full h-[1px] bg-gray-800 mb-3"></div>
 
-          {/* Chat messages */}
           <div className="flex-1 rounded-2xl w-full p-[10px] flex flex-col gap-[10px] h-[400px] overflow-auto">
             {messages.map((msg, index) => {
               const isOwnMessage = msg.senderUserID === userInfo.userID;
@@ -195,7 +187,6 @@ function App() {
             <div ref={messageEndRef}></div>
           </div>
 
-          {/* Input box */}
           <div className='flex items-center justify-center gap-[20px] w-full h-[100px] absolute bottom-0 left-0 px-[20px]'>
             <input type="text" placeholder='message' className='rounded-2xl bg-gray-700 outline-none 
             text-white px-[20px] py-[10px] placeholder-white w-full' onChange={(e)=>setMessageText(e.target.value)} value={messageText}/>
